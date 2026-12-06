@@ -1,0 +1,18 @@
+FROM postgres:19
+
+ENV POSTGRES_USER=plantwatch \
+    POSTGRES_DB=plantwatch \
+    POSTGRES_PASSWORD=PASSWORD \
+    PGPORT=8015 \
+    POSTGRES_INITDB_ARGS="--encoding=UTF-8 --lc-collate=C --lc-ctype=C"
+
+COPY db/init.sql \
+     db/stammdaten_nh_new.csv \
+     db/plants_with_profit.csv \
+     db/blocks_new_nh.csv \
+     db/yearly_pg.csv \
+     db/pollutants_pg.csv \
+     db/ml2.csv \
+     /docker-entrypoint-initdb.d/
+
+EXPOSE 8015
